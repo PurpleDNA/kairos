@@ -1,0 +1,55 @@
+name: build-and-test
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  program:
+    runs-on: ubuntu-24.04
+    env:
+      SOLANA_VERSION: "4.4.2"
+      ANCHOR_VERSION: "1.2.2"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Cache Solana toolchain
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.local/share/solana
+            ~/.cache/solana
+          key: solana-${{ env.SOLANA_VERSION }}-pt
+
+      - name: Install Solana CLI
+        run: |
+          if [ ! -x ~/.local/share/solana/install/active_release/bin/solana ]; then
+            sh -c "$(curl -sSfL https://release.anza.xyz/v${SOLANA_VERSION}/install)"
+          fi
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> $GITHUB_PATH
+
+      - name: Install Anchor CLI
+        run: |
+          mkdir -p ~/.local/bin
+          curl -sSfL -o ~/.local/bin/anchor \
+            https://github.com/solana-foundation/anchor/releases/download/v${ANCHOR_VERSION}/anchor-${ANCHOR_VERSION}-x86_64-unknown-linux-gnu
+          chmod +x ~/.local/bin/anchor
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
+
+      - name: Unit tests (index, funding, PnL, liquidation math)
+        run: cargo test -p kairos
+
+      - name: Build program (SBF)
+        run: |
+          solana-keygen new --no-bip39-passphrase -s -o ~/.config/solana/id.json
+          cargo build-sbf --manifest-path programs/kairos/Cargo.toml --sbf-out-dir target/deploy
+          ls -la target/deploy
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kairos-program
+          path: target/deploy/kairos.so

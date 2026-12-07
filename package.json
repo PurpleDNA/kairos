@@ -1,0 +1,28 @@
+{
+  "name": "kairos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "keeper": "tsx --env-file=keeper/.env keeper/src/main.ts",
+    "setup:markets": "tsx --env-file=keeper/.env keeper/src/setup.ts",
+    "test:ts": "tsx --test keeper/src/*.test.ts"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "^1.2.1",
+    "@solana/spl-token": "^0.4.9",
+    "@solana/web3.js": "^1.98.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "bigint-buffer",
+      "bufferutil",
+      "utf-8-validate"
+    ]
+  }
+}
