@@ -2,37 +2,72 @@
 
 **Every narrative has its moment.**
 
-Kairos lets you go long or short on whole crypto *narratives* — AI Agents, Solana Memes, DePIN, Perp DEXs, Pump.fun, Real World Assets and more — with leverage, settled on Solana.
+Kairos lets you go long or short on whole crypto *narratives* (AI Agents, Solana Memes, DePIN, Perp DEXs, Pump.fun, Real World Assets and more) with leverage, settled on Solana.
 
-Today, betting on "AI tokens will outperform this month" means buying 30 tokens, most of them illiquid long-tail coins, and you can't short any of them easily. On Kairos it's one position.
+Today, betting that "AI tokens will outperform this month" means buying 30 tokens, most of them illiquid long-tail coins, and you can't easily short any of them. On Kairos it's one position.
 
-> 🚧 Built during the Solana **Perps & Prediction Markets** hackathon (Dec 2026). Work in progress.
+**Live app:** https://kairos-seven-gamma.vercel.app (Solana devnet)
+
+> Built for the Solana **Perps & Prediction Markets** hackathon (Dec 2026).
 
 ## How it works
 
-1. **Narrative indexes from CoinGecko.** For each narrative, the keeper takes the top tokens in the matching CoinGecko category, drops anything with < $1M daily volume, and weights by market cap with a 35% cap per token.
-2. **On-chain index math.** The keeper pushes each member's price; the Solana program computes the index itself (`index = base × Σ wᵢ·pᵢ/p0ᵢ`), so anyone can verify it.
-3. **Chain-linked rebalancing.** When a basket changes, the index level carries over — new listings never cause a price jump. (CoinGecko's raw category market cap does jump when tokens are added; ours doesn't.)
-4. **Peer-to-pool perps.** A USDC liquidity pool is the counterparty to every trade. Skew-based funding (the crowded side pays), maintenance margin, permissionless liquidations with a bounty, stale-price guard, and a circuit breaker on oracle updates.
+1. **Narrative indexes from CoinGecko.** For each narrative, the keeper takes the top tokens in the matching CoinGecko category, drops anything with less than $1M daily volume, and weights the rest by market cap, with a 35% cap per token (up to 10 members).
+2. **On-chain index math.** The keeper pushes each member's price, and the Solana program computes the index itself (`index = base × Σ wᵢ·pᵢ/p0ᵢ`). Anyone can verify it.
+3. **Chain-linked rebalancing.** When a basket changes, the index level carries over, so new listings never cause a price jump. (CoinGecko's raw category market cap does jump when tokens are added. Ours doesn't.)
+4. **Peer-to-pool perps.** A USDC liquidity pool takes the other side of every trade. The protocol has skew-based funding (the crowded side pays), maintenance margin, permissionless liquidations with a 1% bounty, a stale-price guard (120s) and a per-update circuit breaker on oracle moves.
+5. **Per-narrative risk.** Wilder baskets get lower leverage and looser breakers. For example, Real World Assets goes up to 20x and Solana Memes up to 5x.
+
+## Narratives
+
+AI Agents · Solana Memes · DePIN · Real World Assets · Dog Coins · Perp DEXs · Zero Knowledge · Layer 2s · DeFi Lending · Oracles · Liquid Staking · GameFi · Pump.fun · Frog Coins · Cat Coins
+
+The list is data-driven (`keeper/src/narratives.ts`), and the app adapts to however many markets exist.
+
+## Don't trust, verify
+
+Each narrative page has a **Verify** panel. Your browser reads the market account straight from Solana RPC and recomputes the index using the program's exact integer math, with no Kairos server in between. It also decodes the market's recent on-chain activity (price pushes, opens, closes, liquidations) from program events.
+
+## The app
+
+- **Landing page:** the pitch, a live departures board of every narrative, and an FAQ.
+- **Trade terminal** (`/app`): narratives grid, a detail view for each narrative with an index chart and basket breakdown, a trade ticket (long/short, size, leverage), and a positions table.
+- **Devnet faucet:** one click mints 10,000 test USDC so anyone can try it.
 
 ## Repo layout
 
 | Path | What |
 |---|---|
-| `programs/kairos` | Anchor 1.2 program (Rust) + unit tests for the index / funding / PnL math |
-| `keeper/` | TypeScript oracle + liquidation bot: CoinGecko → `push_prices` every 60s |
-| `app/` | Frontend (coming) |
+| `programs/kairos` | Anchor 1.2 program (Rust) + unit tests for the index, funding, PnL and liquidation math |
+| `keeper/` | TypeScript oracle + liquidation bot: CoinGecko → `push_prices` on a loop, rebalances baskets, liquidates underwater positions. Deployed on Fly.io |
+| `app/` | Next.js 16 frontend (wallet adapter, lightweight-charts, on-chain verification). Deployed on Vercel |
+| `.github/workflows` | CI: Rust unit tests + SBF program build |
 
-## Running
+### Program instructions
+
+`initialize`, `set_keeper`, `faucet`, `create_market`, `update_params`, `push_prices`, `rebalance`, `deposit_lp`, `withdraw_lp`, `open_position`, `close_position`, `liquidate`
+
+## Running locally
 
 ```bash
 # Program math tests
 cargo test -p kairos
 
-# Keeper (needs keeper/.env — see keeper/.env.example)
+# Keeper (needs keeper/.env, see keeper/.env.example)
 pnpm install
 pnpm setup:markets   # create pool, seed test liquidity, create markets
 pnpm keeper          # run the oracle + liquidation loop
+
+# Frontend (needs app/.env.local with COINGECKO_API_KEY, COINGECKO_PLAN, SOLANA_RPC_URL, NEXT_PUBLIC_SOLANA_RPC_URL)
+cd app
+pnpm install
+pnpm dev             # http://localhost:3000
+```
+
+### Deploying the keeper
+
+```bash
+fly deploy           # uses Dockerfile + fly.toml; state lives on the keeper_state volume
 ```
 
 Program ID (devnet): `mURmwMtHn1KnfzirXCpzBdvohY6wdD9Lk5jvx9ccNzT`
