@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Favicon / app icon: silhouette only, no eyes. Reads at 16px. -->
+  <circle cx="32" cy="38" r="20" fill="#FF4FA3"/>
+  <path d="M37 19 C 33 11, 39 4, 47 5.5 C 53 7, 53 14, 47.5 14.5" stroke="#FF4FA3" stroke-width="5.5" stroke-linecap="round"/>
+</svg>

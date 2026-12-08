@@ -1,0 +1,413 @@
+@import "tailwindcss";
+
+/* ── Brand tokens (BRAND.md) ─────────────────────────────────────────── */
+@theme {
+  --color-pink: #ff4fa3;
+  --color-blush: #ffd6e8;
+  --color-paper: #fff7fa;
+  --color-ink: #1a0a12;
+  --color-void: #0b0a0c;
+  --color-long: #2fd68a;
+  --color-short: #ff7a45;
+  /* Dark-theme foreground, as used in the approved brand sheet. */
+  --color-mist: #f5eef1;
+
+  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-pink);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-blush);
+    color: var(--color-ink);
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+/* Every number, ticker, price, PnL, address. */
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Landing background: faint 24px dot grid on Paper. */
+@utility dot-grid {
+  background-color: var(--color-paper);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-ink) 9%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+/* ── Kai motion (CSS only) ───────────────────────────────────────────── */
+@keyframes kai-blink {
+  0%, 95.5%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+@keyframes kai-bounce {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-14deg); }
+  60% { transform: rotate(7deg); }
+}
+
+.kai-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kai-blink 6s infinite;
+}
+.kai-forelock {
+  transform-box: view-box;
+  transform-origin: 37px 19px; /* where the curl meets the head */
+}
+/* Hovering any Long/Short control makes the forelock bounce. */
+body:has([data-kai-bounce]:hover) .kai-forelock {
+  animation: kai-bounce 0.6s ease-in-out infinite;
+}
+
+/* Kai gets excited while hovering anything marked [data-kai-excite]
+   (CTAs, departures-board cells): eyes swap to hyped, forelock bounces. */
+.kai-eyes-alt {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.kai-eyes-base {
+  transition: opacity 0.15s;
+}
+body:has([data-kai-excite]:hover) .kai-excitable .kai-eyes-base { opacity: 0; }
+body:has([data-kai-excite]:hover) .kai-excitable .kai-eyes-alt { opacity: 1; }
+body:has([data-kai-excite]:hover) .kai-excitable .kai-forelock {
+  animation: kai-bounce 0.6s ease-in-out infinite;
+}
+
+/* Idle float, sleepy breathing, drifting z's. */
+@keyframes kai-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes kai-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04, 0.97); }
+}
+@keyframes kai-z {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  20% { opacity: 0.7; }
+  100% { transform: translate(14px, -26px) scale(1.1); opacity: 0; }
+}
+.kai-float { animation: kai-float 4.5s ease-in-out infinite; }
+.kai-breathe { transform-origin: 50% 90%; animation: kai-breathe 4s ease-in-out infinite; }
+.kai-z { animation: kai-z 3.6s ease-out infinite; }
+
+/* ── Entrances ───────────────────────────────────────────────────────── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes roll-in {
+  from { opacity: 0; transform: translateX(-28px) rotate(-35deg); }
+  to { opacity: 1; transform: translateX(0) rotate(0); }
+}
+@keyframes sweep {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.enter { animation: fade-up 0.7s cubic-bezier(.2,.7,.2,1) both; }
+.enter-1 { animation-delay: 80ms; }
+.enter-2 { animation-delay: 180ms; }
+.enter-3 { animation-delay: 300ms; }
+.enter-4 { animation-delay: 440ms; }
+.enter-5 { animation-delay: 600ms; }
+.page-enter { animation: fade-up 0.45s cubic-bezier(.2,.7,.2,1) both; }
+.roll-in { animation: roll-in 0.9s cubic-bezier(.2,.8,.2,1.15) 0.7s both; }
+
+/* Pink brush-stroke under the hero's key word. */
+.sweep-under { position: relative; display: inline-block; }
+.sweep-under::after {
+  content: "";
+  position: absolute;
+  left: 0.04em;
+  right: 0.1em;
+  bottom: 0.06em;
+  height: 0.06em;
+  border-radius: 999px;
+  background: var(--color-pink);
+  transform-origin: left;
+  animation: sweep 0.9s cubic-bezier(.65,0,.35,1) 0.75s both;
+}
+
+/* Scroll-driven reveals (progressive: visible as-is where unsupported). */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: fade-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+  .reveal-roll {
+    animation: roll-in linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 40%;
+  }
+}
+
+/* Staggered chips: each child fades in a beat after the last. */
+.stagger > * { animation: fade-in 0.4s ease-out both; }
+.stagger > :nth-child(1) { animation-delay: 25ms; }
+.stagger > :nth-child(2) { animation-delay: 50ms; }
+.stagger > :nth-child(3) { animation-delay: 75ms; }
+.stagger > :nth-child(4) { animation-delay: 100ms; }
+.stagger > :nth-child(5) { animation-delay: 125ms; }
+.stagger > :nth-child(6) { animation-delay: 150ms; }
+.stagger > :nth-child(7) { animation-delay: 175ms; }
+.stagger > :nth-child(8) { animation-delay: 200ms; }
+.stagger > :nth-child(9) { animation-delay: 225ms; }
+.stagger > :nth-child(10) { animation-delay: 250ms; }
+.stagger > :nth-child(11) { animation-delay: 275ms; }
+.stagger > :nth-child(12) { animation-delay: 300ms; }
+.stagger > :nth-child(13) { animation-delay: 325ms; }
+.stagger > :nth-child(14) { animation-delay: 350ms; }
+.stagger > :nth-child(15) { animation-delay: 375ms; }
+.stagger > :nth-child(16) { animation-delay: 400ms; }
+.stagger > :nth-child(17) { animation-delay: 425ms; }
+.stagger > :nth-child(18) { animation-delay: 450ms; }
+.stagger > :nth-child(19) { animation-delay: 475ms; }
+.stagger > :nth-child(20) { animation-delay: 500ms; }
+.stagger > :nth-child(21) { animation-delay: 525ms; }
+.stagger > :nth-child(22) { animation-delay: 550ms; }
+.stagger > :nth-child(23) { animation-delay: 575ms; }
+.stagger > :nth-child(24) { animation-delay: 600ms; }
+.stagger > :nth-child(25) { animation-delay: 625ms; }
+.stagger > :nth-child(26) { animation-delay: 650ms; }
+.stagger > :nth-child(27) { animation-delay: 675ms; }
+.stagger > :nth-child(28) { animation-delay: 700ms; }
+.stagger > :nth-child(29) { animation-delay: 725ms; }
+.stagger > :nth-child(30) { animation-delay: 750ms; }
+
+/* Press feedback for buttons. */
+.press { transition-property: transform, filter, background-color, opacity, border-color; }
+.press:active:not(:disabled) { transform: scale(0.97); }
+
+/* Lift on hover (cards). */
+.lift { transition: transform 0.25s cubic-bezier(.2,.7,.2,1), border-color 0.25s, background-color 0.25s, box-shadow 0.25s; }
+.lift:hover { transform: translateY(-3px); }
+
+/* Sparklines draw themselves in. */
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.spark-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.1s cubic-bezier(.65,0,.35,1) 0.1s forwards;
+}
+
+/* Value tick flash. */
+@keyframes tick-up { from { background: color-mix(in srgb, var(--color-long) 28%, transparent); } to { background: transparent; } }
+@keyframes tick-down { from { background: color-mix(in srgb, var(--color-short) 28%, transparent); } to { background: transparent; } }
+.tick-up { animation: tick-up 0.9s ease-out; }
+.tick-down { animation: tick-down 0.9s ease-out; }
+
+/* Toasts slide in. */
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.toast-in { animation: toast-in 0.3s cubic-bezier(.2,.8,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  .kai-eyes, .kai-float, .kai-breathe, .kai-z,
+  body:has([data-kai-bounce]:hover) .kai-forelock,
+  body:has([data-kai-excite]:hover) .kai-excitable .kai-forelock {
+    animation: none !important;
+  }
+  .spark-draw path { stroke-dashoffset: 0; }
+}
+
+/* Departures-board ticker on the landing page. */
+@keyframes board-flip {
+  from { transform: translateY(-40%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.board-flip {
+  animation: board-flip 0.35s ease-out both;
+}
+
+/* Wallet adapter modal, pulled onto the brand. */
+.wallet-adapter-modal-wrapper {
+  background: var(--color-void);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  font-family: var(--font-sans);
+}
+.wallet-adapter-modal-title {
+  font-family: var(--font-sans);
+  letter-spacing: -0.02em;
+}
+.wallet-adapter-button {
+  font-family: var(--font-sans);
+}
+.wallet-adapter-modal-list .wallet-adapter-button:not([disabled]):hover {
+  background: rgb(255 255 255 / 0.05);
+}
+
+/* ── Landing v2 ──────────────────────────────────────────────────────── */
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 8px;
+  background: var(--color-pink);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: transform 0.2s cubic-bezier(.2,.7,.2,1), box-shadow 0.25s, filter 0.2s;
+  &:hover { transform: translateY(-1px); box-shadow: 0 10px 26px -12px var(--color-pink); }
+  &:active { transform: scale(0.97); }
+}
+@utility btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+  &:hover { border-color: currentColor; }
+  &:active { transform: scale(0.97); }
+}
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Hero ticket */
+@keyframes ticket-swap {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.ticket-swap { animation: ticket-swap 0.5s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes grow-in { from { flex-grow: 0.0001; opacity: 0; } }
+.grow-in { animation: grow-in 0.7s cubic-bezier(.65,0,.35,1) both; }
+@keyframes kai-pop {
+  0% { transform: scale(0.3) rotate(-30deg); }
+  60% { transform: scale(1.18) rotate(8deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+.kai-pop { animation: kai-pop 0.6s cubic-bezier(.2,.9,.3,1.3) both; }
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.pop-in { animation: pop-in 0.45s cubic-bezier(.2,.8,.2,1) both; }
+
+/* How-it-works visuals */
+@keyframes ping-dot { 0% { r: 4; opacity: 1; } 100% { r: 16; opacity: 0; } }
+.ping-dot { animation: ping-dot 0.9s ease-out; }
+@keyframes flow-dot { from { left: 0%; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { left: 100%; opacity: 0; } }
+.flow-dot { animation: flow-dot 2.2s linear infinite; }
+
+/* Myth: every word tilts in the wind; hot words do things. */
+.myth-word, .myth-hot {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(.2,.9,.3,1.4), color 0.3s;
+}
+.myth-word:hover { transform: translateY(-0.08em) skewX(-8deg); }
+.myth-hot {
+  cursor: pointer;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-blend-mode: normal;
+  text-decoration: none;
+}
+.myth-hot:not(.is-active) { background-image: radial-gradient(circle, color-mix(in srgb, var(--color-pink) 70%, transparent) 1.2px, transparent 1.4px); background-size: 7px 4px; background-repeat: repeat-x; }
+.myth-hot.is-active { transform: translateY(-0.06em) scale(1.04); }
+.gone-out > span { opacity: 0.08; transform: translateX(0.6em); }
+
+/* Kai's flight: left → right (towards the future), then a pause off-stage. */
+@keyframes kai-fly {
+  0% { transform: translateX(-18vw); }
+  70% { transform: translateX(108vw); }
+  100% { transform: translateX(108vw); }
+}
+@keyframes kai-swoop {
+  0%, 100% { transform: translateY(0) rotate(4deg); }
+  25% { transform: translateY(-46px) rotate(-6deg); }
+  50% { transform: translateY(18px) rotate(8deg); }
+  75% { transform: translateY(-28px) rotate(-3deg); }
+}
+.kai-fly { animation: kai-fly 10s linear infinite; }
+.kai-swoop { animation: kai-swoop 3.4s ease-in-out infinite; }
+.kai-fly.is-paused, .kai-swoop.is-paused { animation-play-state: paused; }
+@keyframes forelock-wiggle {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-26deg); }
+  45% { transform: rotate(18deg); }
+  70% { transform: rotate(-10deg); }
+}
+.forelock-wiggle { animation: forelock-wiggle 0.5s ease-in-out infinite !important; }
+@keyframes kai-caught {
+  0% { transform: scale(1.25) rotate(0); }
+  25% { transform: scale(1.4) rotate(-10deg); }
+  50% { transform: scale(1.2) rotate(8deg); }
+  100% { transform: scale(1.25) rotate(0); }
+}
+.kai-caught { animation: kai-caught 0.7s cubic-bezier(.2,.9,.3,1.3); }
+.kai-caught .kai-forelock { animation: forelock-wiggle 0.35s ease-in-out 3; }
+@keyframes catch-burst {
+  from { transform: translate(-50%, -50%) scale(0.4); opacity: 0.9; }
+  to { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+}
+.catch-burst { animation: catch-burst 0.9s cubic-bezier(.2,.8,.2,1) forwards; }
+@keyframes float-up {
+  from { transform: translate(-50%, 0); opacity: 0; }
+  20% { opacity: 1; }
+  to { transform: translate(-50%, -48px); opacity: 0; }
+}
+.float-up { animation: float-up 1.1s ease-out forwards; }
+@keyframes count-bump { 0% { transform: scale(1.8); color: var(--color-pink); } 100% { transform: scale(1); } }
+.count-bump { animation: count-bump 0.5s cubic-bezier(.2,.9,.3,1.3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .kai-fly, .kai-swoop { animation: none !important; }
+  .kai-fly { transform: translateX(42vw); }
+}
