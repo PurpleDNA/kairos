@@ -1,0 +1,9 @@
+**/node_modules
+app
+target
+programs
+.anchor
+.git
+**/.env
+**/*.env
+*.keypair.json

@@ -13,7 +13,7 @@ import { buildBasket } from "./index-builder.ts";
 import { NARRATIVES } from "./narratives.ts";
 import { loadBaskets, saveBasket } from "./baskets.ts";
 
-const TICK_MS = Number(process.env.KEEPER_TICK_MS ?? 60_000);
+const TICK_MS = Number(process.env.KEEPER_TICK_MS ?? 20_000);
 const REBALANCE_MS = Number(process.env.KEEPER_REBALANCE_MS ?? 24 * 3600_000);
 
 const { program, keypair } = makeProgram();
@@ -26,22 +26,28 @@ async function pushAll(): Promise<Record<string, number>> {
   if (ids.length === 0) throw new Error("no baskets — run `pnpm setup:markets` first");
   const px = await prices(ids);
 
-  for (const n of NARRATIVES) {
-    const b = baskets[n.slug];
-    if (!b) continue;
-    // Missing quote → fall back to the last known price for that member.
-    const memberPrices = b.members.map((m) => px[m.id] ?? m.price);
-    try {
-      await program.methods
+  // All markets in parallel: one market failing doesn't hold up the others.
+  const live = NARRATIVES.filter((n) => baskets[n.slug]);
+  const results = await Promise.allSettled(
+    live.map((n) => {
+      // Missing quote → fall back to the last known price for that member.
+      const memberPrices = baskets[n.slug].members.map((m) => px[m.id] ?? m.price);
+      return program.methods
         .pushPrices(memberPrices.map(priceBn))
         .accountsPartial({ keeper: me, pool: poolPda(), market: marketPda(n.slug) })
         .rpc();
-      const m = await program.account.market.fetch(marketPda(n.slug));
-      log(`${n.slug.padEnd(13)} ${(Number(m.indexPrice) / INDEX_SCALE).toFixed(2)}`);
-    } catch (e) {
-      log(`push failed for ${n.slug}:`, errMsg(e));
-    }
-  }
+    }),
+  );
+  const accs = await program.account.market.fetchMultiple(live.map((n) => marketPda(n.slug)));
+  log(
+    live
+      .map((n, i) =>
+        results[i].status === "fulfilled"
+          ? `${n.slug} ${(Number(accs[i]?.indexPrice) / INDEX_SCALE).toFixed(2)}`
+          : `${n.slug} FAILED (${errMsg((results[i] as PromiseRejectedResult).reason)})`,
+      )
+      .join(" · "),
+  );
   return px;
 }
 

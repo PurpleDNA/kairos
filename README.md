@@ -2,7 +2,7 @@
 
 **Every narrative has its moment.**
 
-Kairos lets you go long or short on whole crypto *narratives* — AI Agents, Solana Memes, DePIN, Real World Assets, Dog Coins — with leverage, settled on Solana.
+Kairos lets you go long or short on whole crypto *narratives* — AI Agents, Solana Memes, DePIN, Perp DEXs, Pump.fun, Real World Assets and more — with leverage, settled on Solana.
 
 Today, betting on "AI tokens will outperform this month" means buying 30 tokens, most of them illiquid long-tail coins, and you can't short any of them easily. On Kairos it's one position.
 

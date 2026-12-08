@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "keeper": "tsx --env-file=keeper/.env keeper/src/main.ts",
-    "setup:markets": "tsx --env-file=keeper/.env keeper/src/setup.ts",
+    "keeper": "NODE_OPTIONS='--network-family-autoselection-attempt-timeout=3000 --dns-result-order=ipv4first' tsx --env-file=keeper/.env keeper/src/main.ts",
+    "setup:markets": "NODE_OPTIONS='--network-family-autoselection-attempt-timeout=3000 --dns-result-order=ipv4first' tsx --env-file=keeper/.env keeper/src/setup.ts",
     "test:ts": "tsx --test keeper/src/*.test.ts"
   },
   "dependencies": {

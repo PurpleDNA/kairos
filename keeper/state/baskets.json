@@ -1,0 +1,953 @@
+{
+  "ai-agents": {
+    "members": [
+      {
+        "id": "venice-token",
+        "symbol": "VVV",
+        "weightBps": 3500,
+        "price": 24.62
+      },
+      {
+        "id": "kite-2",
+        "symbol": "KITE",
+        "weightBps": 1777,
+        "price": 0.095741
+      },
+      {
+        "id": "fetch-ai",
+        "symbol": "FET",
+        "weightBps": 1678,
+        "price": 0.093497
+      },
+      {
+        "id": "virtual-protocol",
+        "symbol": "VIRTUAL",
+        "weightBps": 1373,
+        "price": 0.268675
+      },
+      {
+        "id": "stp-network",
+        "symbol": "AWE",
+        "weightBps": 596,
+        "price": 0.03954101
+      },
+      {
+        "id": "elsa",
+        "symbol": "ELSA",
+        "weightBps": 263,
+        "price": 0.110511
+      },
+      {
+        "id": "ai-rig-complex",
+        "symbol": "ARC",
+        "weightBps": 257,
+        "price": 0.03315778
+      },
+      {
+        "id": "magic",
+        "symbol": "MAGIC",
+        "weightBps": 199,
+        "price": 0.075446
+      },
+      {
+        "id": "iexec-rlc",
+        "symbol": "RLC",
+        "weightBps": 187,
+        "price": 0.276773
+      },
+      {
+        "id": "pha",
+        "symbol": "PHA",
+        "weightBps": 170,
+        "price": 0.02506007
+      }
+    ],
+    "rebalancedAt": 1796679372324
+  },
+  "solana-memes": {
+    "members": [
+      {
+        "id": "official-trump",
+        "symbol": "TRUMP",
+        "weightBps": 2221,
+        "price": 0.756493
+      },
+      {
+        "id": "pudgy-penguins",
+        "symbol": "PENGU",
+        "weightBps": 2096,
+        "price": 0.00345133
+      },
+      {
+        "id": "bonk",
+        "symbol": "BONK",
+        "weightBps": 1659,
+        "price": 0.00000195
+      },
+      {
+        "id": "dogwifcoin",
+        "symbol": "WIF",
+        "weightBps": 1215,
+        "price": 0.125846
+      },
+      {
+        "id": "useless-3",
+        "symbol": "USELESS",
+        "weightBps": 781,
+        "price": 0.080848
+      },
+      {
+        "id": "fartcoin",
+        "symbol": "FARTCOIN",
+        "weightBps": 597,
+        "price": 0.061773
+      },
+      {
+        "id": "melania-meme",
+        "symbol": "MELANIA",
+        "weightBps": 411,
+        "price": 0.04256244
+      },
+      {
+        "id": "baby-doge-coin",
+        "symbol": "BABYDOGE",
+        "weightBps": 384,
+        "price": 2.15601e-10
+      },
+      {
+        "id": "comedian",
+        "symbol": "BAN",
+        "weightBps": 353,
+        "price": 0.03648408
+      },
+      {
+        "id": "book-of-meme",
+        "symbol": "BOME",
+        "weightBps": 283,
+        "price": 0.00042513
+      }
+    ],
+    "rebalancedAt": 1796679378442
+  },
+  "depin": {
+    "members": [
+      {
+        "id": "bittensor",
+        "symbol": "TAO",
+        "weightBps": 3500,
+        "price": 153.15
+      },
+      {
+        "id": "render-token",
+        "symbol": "RENDER",
+        "weightBps": 1534,
+        "price": 1.082
+      },
+      {
+        "id": "beldex",
+        "symbol": "BDX",
+        "weightBps": 1392,
+        "price": 0.069439
+      },
+      {
+        "id": "filecoin",
+        "symbol": "FIL",
+        "weightBps": 893,
+        "price": 0.410381
+      },
+      {
+        "id": "bittorrent",
+        "symbol": "BTT",
+        "weightBps": 725,
+        "price": 2.94061e-7
+      },
+      {
+        "id": "grass",
+        "symbol": "GRASS",
+        "weightBps": 513,
+        "price": 0.274392
+      },
+      {
+        "id": "the-graph",
+        "symbol": "GRT",
+        "weightBps": 417,
+        "price": 0.01495564
+      },
+      {
+        "id": "zebec-network",
+        "symbol": "ZBCN",
+        "weightBps": 350,
+        "price": 0.00137317
+      },
+      {
+        "id": "jasmycoin",
+        "symbol": "JASMY",
+        "weightBps": 349,
+        "price": 0.00277493
+      },
+      {
+        "id": "iota",
+        "symbol": "IOTA",
+        "weightBps": 327,
+        "price": 0.02691971
+      }
+    ],
+    "rebalancedAt": 1796679384454
+  },
+  "rwa": {
+    "members": [
+      {
+        "id": "figure-heloc",
+        "symbol": "FIGR_HELOC",
+        "weightBps": 3500,
+        "price": 1.019
+      },
+      {
+        "id": "chainlink",
+        "symbol": "LINK",
+        "weightBps": 1723,
+        "price": 7.48
+      },
+      {
+        "id": "stellar",
+        "symbol": "XLM",
+        "weightBps": 1329,
+        "price": 0.124437
+      },
+      {
+        "id": "tether-gold",
+        "symbol": "XAUT",
+        "weightBps": 912,
+        "price": 3751.38
+      },
+      {
+        "id": "ondo-us-dollar-yield",
+        "symbol": "USDY",
+        "weightBps": 711,
+        "price": 1.15
+      },
+      {
+        "id": "quant-network",
+        "symbol": "QNT",
+        "weightBps": 520,
+        "price": 118.84
+      },
+      {
+        "id": "pax-gold",
+        "symbol": "PAXG",
+        "weightBps": 504,
+        "price": 3753.85
+      },
+      {
+        "id": "ondo-finance",
+        "symbol": "ONDO",
+        "weightBps": 334,
+        "price": 0.228082
+      },
+      {
+        "id": "algorand",
+        "symbol": "ALGO",
+        "weightBps": 307,
+        "price": 0.112632
+      },
+      {
+        "id": "injective-protocol",
+        "symbol": "INJ",
+        "weightBps": 160,
+        "price": 5.33
+      }
+    ],
+    "rebalancedAt": 1796679390630
+  },
+  "dog-coins": {
+    "members": [
+      {
+        "id": "dogecoin",
+        "symbol": "DOGE",
+        "weightBps": 3500,
+        "price": 0.04914123
+      },
+      {
+        "id": "shiba-inu",
+        "symbol": "SHIB",
+        "weightBps": 3500,
+        "price": 0.00000333
+      },
+      {
+        "id": "bonk",
+        "symbol": "BONK",
+        "weightBps": 946,
+        "price": 0.00000195
+      },
+      {
+        "id": "floki",
+        "symbol": "FLOKI",
+        "weightBps": 772,
+        "price": 0.00001454
+      },
+      {
+        "id": "dogwifcoin",
+        "symbol": "WIF",
+        "weightBps": 692,
+        "price": 0.125846
+      },
+      {
+        "id": "baby-doge-coin",
+        "symbol": "BABYDOGE",
+        "weightBps": 219,
+        "price": 2.15601e-10
+      },
+      {
+        "id": "cat-in-a-dogs-world",
+        "symbol": "MEW",
+        "weightBps": 126,
+        "price": 0.00025844
+      },
+      {
+        "id": "neiro-3",
+        "symbol": "NEIRO",
+        "weightBps": 94,
+        "price": 0.00004042
+      },
+      {
+        "id": "super-inu-2",
+        "symbol": "SI",
+        "weightBps": 76,
+        "price": 0.01380876
+      },
+      {
+        "id": "dogelon-mars",
+        "symbol": "ELON",
+        "weightBps": 75,
+        "price": 1.3576e-8
+      }
+    ],
+    "rebalancedAt": 1796679399226
+  },
+  "perp-dexs": {
+    "members": [
+      {
+        "id": "hyperliquid",
+        "symbol": "HYPE",
+        "weightBps": 3500,
+        "price": 58.03
+      },
+      {
+        "id": "aster-2",
+        "symbol": "ASTER",
+        "weightBps": 1896,
+        "price": 0.390243
+      },
+      {
+        "id": "jupiter-exchange-solana",
+        "symbol": "JUP",
+        "weightBps": 1247,
+        "price": 0.199067
+      },
+      {
+        "id": "lighter",
+        "symbol": "LIT",
+        "weightBps": 893,
+        "price": 1.89
+      },
+      {
+        "id": "pancakeswap-token",
+        "symbol": "CAKE",
+        "weightBps": 789,
+        "price": 1.32
+      },
+      {
+        "id": "derive",
+        "symbol": "DRV",
+        "weightBps": 667,
+        "price": 0.332352
+      },
+      {
+        "id": "raydium",
+        "symbol": "RAY",
+        "weightBps": 608,
+        "price": 1.19
+      },
+      {
+        "id": "genius-3",
+        "symbol": "GENIUS",
+        "weightBps": 173,
+        "price": 0.273187
+      },
+      {
+        "id": "gmx",
+        "symbol": "GMX",
+        "weightBps": 143,
+        "price": 7.02
+      },
+      {
+        "id": "dydx-chain",
+        "symbol": "DYDX",
+        "weightBps": 84,
+        "price": 0.052665
+      }
+    ],
+    "rebalancedAt": 1796689650698
+  },
+  "zk": {
+    "members": [
+      {
+        "id": "zcash",
+        "symbol": "ZEC",
+        "weightBps": 3500,
+        "price": 745.17
+      },
+      {
+        "id": "midnight-3",
+        "symbol": "NIGHT",
+        "weightBps": 2255,
+        "price": 0.0444817
+      },
+      {
+        "id": "polygon-ecosystem-token",
+        "symbol": "POL",
+        "weightBps": 1972,
+        "price": 0.060579
+      },
+      {
+        "id": "starknet",
+        "symbol": "STRK",
+        "weightBps": 1278,
+        "price": 0.052933
+      },
+      {
+        "id": "zksync",
+        "symbol": "ZK",
+        "weightBps": 224,
+        "price": 0.00644615
+      },
+      {
+        "id": "immutable-x",
+        "symbol": "IMX",
+        "weightBps": 206,
+        "price": 0.074597
+      },
+      {
+        "id": "zencash",
+        "symbol": "ZEN",
+        "weightBps": 189,
+        "price": 3.33
+      },
+      {
+        "id": "mina-protocol",
+        "symbol": "MINA",
+        "weightBps": 152,
+        "price": 0.03857387
+      },
+      {
+        "id": "linea",
+        "symbol": "LINEA",
+        "weightBps": 123,
+        "price": 0.00163809
+      },
+      {
+        "id": "aleo",
+        "symbol": "ALEO",
+        "weightBps": 101,
+        "price": 0.02037211
+      }
+    ],
+    "rebalancedAt": 1796689654515
+  },
+  "layer-2": {
+    "members": [
+      {
+        "id": "okb",
+        "symbol": "OKB",
+        "weightBps": 2957,
+        "price": 76.11
+      },
+      {
+        "id": "mantle",
+        "symbol": "MNT",
+        "weightBps": 1604,
+        "price": 0.261732
+      },
+      {
+        "id": "arbitrum",
+        "symbol": "ARB",
+        "weightBps": 1373,
+        "price": 0.106041
+      },
+      {
+        "id": "polygon-ecosystem-token",
+        "symbol": "POL",
+        "weightBps": 1195,
+        "price": 0.060579
+      },
+      {
+        "id": "starknet",
+        "symbol": "STRK",
+        "weightBps": 774,
+        "price": 0.052933
+      },
+      {
+        "id": "blockstack",
+        "symbol": "STX",
+        "weightBps": 742,
+        "price": 0.212383
+      },
+      {
+        "id": "derive",
+        "symbol": "DRV",
+        "weightBps": 654,
+        "price": 0.332352
+      },
+      {
+        "id": "optimism",
+        "symbol": "OP",
+        "weightBps": 269,
+        "price": 0.063384
+      },
+      {
+        "id": "soon-2",
+        "symbol": "SOON",
+        "weightBps": 269,
+        "price": 0.222973
+      },
+      {
+        "id": "prometeus",
+        "symbol": "PROM",
+        "weightBps": 163,
+        "price": 4.84
+      }
+    ],
+    "rebalancedAt": 1796689658451
+  },
+  "defi-lending": {
+    "members": [
+      {
+        "id": "aave",
+        "symbol": "AAVE",
+        "weightBps": 3500,
+        "price": 85.24
+      },
+      {
+        "id": "morpho",
+        "symbol": "MORPHO",
+        "weightBps": 3500,
+        "price": 1.3
+      },
+      {
+        "id": "cap-4",
+        "symbol": "CAP",
+        "weightBps": 666,
+        "price": 0.084454
+      },
+      {
+        "id": "kamino",
+        "symbol": "KMNO",
+        "weightBps": 587,
+        "price": 0.01882463
+      },
+      {
+        "id": "compound-governance-token",
+        "symbol": "COMP",
+        "weightBps": 582,
+        "price": 11.51
+      },
+      {
+        "id": "syrup",
+        "symbol": "SYRUP",
+        "weightBps": 403,
+        "price": 0.068335
+      },
+      {
+        "id": "folks",
+        "symbol": "FOLKS",
+        "weightBps": 226,
+        "price": 2.4
+      },
+      {
+        "id": "spark-2",
+        "symbol": "SPK",
+        "weightBps": 207,
+        "price": 0.01167862
+      },
+      {
+        "id": "lista",
+        "symbol": "LISTA",
+        "weightBps": 173,
+        "price": 0.079339
+      },
+      {
+        "id": "coindepo",
+        "symbol": "COINDEPO",
+        "weightBps": 156,
+        "price": 0.11227
+      }
+    ],
+    "rebalancedAt": 1796689662677
+  },
+  "oracles": {
+    "members": [
+      {
+        "id": "chainlink",
+        "symbol": "LINK",
+        "weightBps": 3500,
+        "price": 7.41
+      },
+      {
+        "id": "pyth-network",
+        "symbol": "PYTH",
+        "weightBps": 3500,
+        "price": 0.04078816
+      },
+      {
+        "id": "redstone-oracles",
+        "symbol": "RED",
+        "weightBps": 567,
+        "price": 0.076012
+      },
+      {
+        "id": "wink",
+        "symbol": "WIN",
+        "weightBps": 532,
+        "price": 0.00004619
+      },
+      {
+        "id": "tellor",
+        "symbol": "TRB",
+        "weightBps": 404,
+        "price": 11.43
+      },
+      {
+        "id": "xyo-network",
+        "symbol": "XYO",
+        "weightBps": 341,
+        "price": 0.0019711
+      },
+      {
+        "id": "api3",
+        "symbol": "API3",
+        "weightBps": 304,
+        "price": 0.147108
+      },
+      {
+        "id": "iexec-rlc",
+        "symbol": "RLC",
+        "weightBps": 296,
+        "price": 0.273312
+      },
+      {
+        "id": "band-protocol",
+        "symbol": "BAND",
+        "weightBps": 286,
+        "price": 0.122942
+      },
+      {
+        "id": "pha",
+        "symbol": "PHA",
+        "weightBps": 270,
+        "price": 0.02491596
+      }
+    ],
+    "rebalancedAt": 1796689666620
+  },
+  "liquid-staking": {
+    "members": [
+      {
+        "id": "lido-dao",
+        "symbol": "LDO",
+        "weightBps": 3418,
+        "price": 0.197708
+      },
+      {
+        "id": "jito-governance-token",
+        "symbol": "JTO",
+        "weightBps": 1860,
+        "price": 0.160293
+      },
+      {
+        "id": "bedrock-token",
+        "symbol": "BR",
+        "weightBps": 1583,
+        "price": 0.253878
+      },
+      {
+        "id": "kinetiq",
+        "symbol": "KNTQ",
+        "weightBps": 1526,
+        "price": 0.193165
+      },
+      {
+        "id": "sanctum-2",
+        "symbol": "SANC",
+        "weightBps": 555,
+        "price": 0.05413
+      },
+      {
+        "id": "ankr",
+        "symbol": "ANKR",
+        "weightBps": 550,
+        "price": 0.00261708
+      },
+      {
+        "id": "bifrost",
+        "symbol": "BFC",
+        "weightBps": 386,
+        "price": 0.01320675
+      },
+      {
+        "id": "treehouse",
+        "symbol": "TREE",
+        "weightBps": 66,
+        "price": 0.02018828
+      },
+      {
+        "id": "haedal",
+        "symbol": "HAEDAL",
+        "weightBps": 56,
+        "price": 0.01370389
+      }
+    ],
+    "rebalancedAt": 1796689670735
+  },
+  "gamefi": {
+    "members": [
+      {
+        "id": "beam-2",
+        "symbol": "BEAM",
+        "weightBps": 1962,
+        "price": 0.00341973
+      },
+      {
+        "id": "floki",
+        "symbol": "FLOKI",
+        "weightBps": 1387,
+        "price": 0.00001441
+      },
+      {
+        "id": "gmt-token",
+        "symbol": "GOMINING",
+        "weightBps": 1317,
+        "price": 0.327898
+      },
+      {
+        "id": "decentraland",
+        "symbol": "MANA",
+        "weightBps": 997,
+        "price": 0.051026
+      },
+      {
+        "id": "axie-infinity",
+        "symbol": "AXS",
+        "weightBps": 909,
+        "price": 0.51843
+      },
+      {
+        "id": "the-sandbox",
+        "symbol": "SAND",
+        "weightBps": 837,
+        "price": 0.02854273
+      },
+      {
+        "id": "immutable-x",
+        "symbol": "IMX",
+        "weightBps": 674,
+        "price": 0.074597
+      },
+      {
+        "id": "superfarm",
+        "symbol": "SUPER",
+        "weightBps": 654,
+        "price": 0.099821
+      },
+      {
+        "id": "cross-2",
+        "symbol": "ONE",
+        "weightBps": 639,
+        "price": 0.110375
+      },
+      {
+        "id": "gala",
+        "symbol": "GALA",
+        "weightBps": 624,
+        "price": 0.00120727
+      }
+    ],
+    "rebalancedAt": 1796689674689
+  },
+  "pump-fun": {
+    "members": [
+      {
+        "id": "fartcoin",
+        "symbol": "FARTCOIN",
+        "weightBps": 2117,
+        "price": 0.060715
+      },
+      {
+        "id": "jelly-my-jelly",
+        "symbol": "JELLYJELLY",
+        "weightBps": 1387,
+        "price": 0.03976373
+      },
+      {
+        "id": "comedian",
+        "symbol": "BAN",
+        "weightBps": 1303,
+        "price": 0.03734995
+      },
+      {
+        "id": "ai-rig-complex",
+        "symbol": "ARC",
+        "weightBps": 1177,
+        "price": 0.03375493
+      },
+      {
+        "id": "moo-deng",
+        "symbol": "MOODENG",
+        "weightBps": 906,
+        "price": 0.02625254
+      },
+      {
+        "id": "peanut-the-squirrel",
+        "symbol": "PNUT",
+        "weightBps": 839,
+        "price": 0.0240431
+      },
+      {
+        "id": "zerebro",
+        "symbol": "ZEREBRO",
+        "weightBps": 813,
+        "price": 0.02331107
+      },
+      {
+        "id": "alchemist-ai",
+        "symbol": "ALCH",
+        "weightBps": 743,
+        "price": 0.02131142
+      },
+      {
+        "id": "goatseus-maximus",
+        "symbol": "GOAT",
+        "weightBps": 358,
+        "price": 0.01025658
+      },
+      {
+        "id": "pippin",
+        "symbol": "PIPPIN",
+        "weightBps": 357,
+        "price": 0.01023136
+      }
+    ],
+    "rebalancedAt": 1796689678641
+  },
+  "frog-coins": {
+    "members": [
+      {
+        "id": "pepe",
+        "symbol": "PEPE",
+        "weightBps": 3500,
+        "price": 0.00000361
+      },
+      {
+        "id": "ape-and-pepe",
+        "symbol": "APEPE",
+        "weightBps": 3500,
+        "price": 0.00000146
+      },
+      {
+        "id": "turbo",
+        "symbol": "TURBO",
+        "weightBps": 1056,
+        "price": 0.00050174
+      },
+      {
+        "id": "based-brett",
+        "symbol": "BRETT",
+        "weightBps": 880,
+        "price": 0.00290922
+      },
+      {
+        "id": "book-of-meme",
+        "symbol": "BOME",
+        "weightBps": 879,
+        "price": 0.00041721
+      },
+      {
+        "id": "kekius-maximus",
+        "symbol": "KEKIUS",
+        "weightBps": 110,
+        "price": 0.00360032
+      },
+      {
+        "id": "fwog",
+        "symbol": "FWOG",
+        "weightBps": 75,
+        "price": 0.00253362
+      }
+    ],
+    "rebalancedAt": 1796689682674
+  },
+  "cat-coins": {
+    "members": [
+      {
+        "id": "cash-cat",
+        "symbol": "CASHCAT",
+        "weightBps": 2460,
+        "price": 0.050549
+      },
+      {
+        "id": "purr-2",
+        "symbol": "PURR",
+        "weightBps": 1656,
+        "price": 0.056499
+      },
+      {
+        "id": "toshi",
+        "symbol": "TOSHI",
+        "weightBps": 1339,
+        "price": 0.00006458
+      },
+      {
+        "id": "mog-coin",
+        "symbol": "MOG",
+        "weightBps": 1299,
+        "price": 6.7472e-8
+      },
+      {
+        "id": "popcat",
+        "symbol": "POPCAT",
+        "weightBps": 1162,
+        "price": 0.02406348
+      },
+      {
+        "id": "cat-in-a-dogs-world",
+        "symbol": "MEW",
+        "weightBps": 1122,
+        "price": 0.00025614
+      },
+      {
+        "id": "cat-wif-hood",
+        "symbol": "HOODCAT",
+        "weightBps": 425,
+        "price": 0.00861935
+      },
+      {
+        "id": "basecat",
+        "symbol": "BASECAT",
+        "weightBps": 208,
+        "price": 0.00422333
+      },
+      {
+        "id": "thinking-cat",
+        "symbol": "HMM",
+        "weightBps": 172,
+        "price": 0.00349936
+      },
+      {
+        "id": "ni-hao-cat-2",
+        "symbol": "MIHAO",
+        "weightBps": 157,
+        "price": 0.00339022
+      }
+    ],
+    "rebalancedAt": 1796689686554
+  }
+}

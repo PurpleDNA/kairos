@@ -1,5 +1,8 @@
 // Solana/Anchor plumbing shared by the keeper and setup scripts.
-import { AnchorProvider, BN, Program, Wallet, type Idl } from "@anchor-lang/core";
+import anchor, { AnchorProvider, Program, type Idl } from "@anchor-lang/core";
+// BN/Wallet are only on the CJS default export under Node ESM.
+export const { BN, Wallet } = anchor;
+export type BN = InstanceType<typeof anchor.BN>;
 import { Connection, Keypair, PublicKey } from "@solana/web3.js";
 import { getAssociatedTokenAddressSync } from "@solana/spl-token";
 import { readFileSync } from "node:fs";
@@ -10,6 +13,9 @@ export const idl = idlJson as Idl;
 export const PROGRAM_ID = new PublicKey(idl.address);
 
 export function loadKeypair(path = process.env.KEEPER_KEYPAIR ?? "~/.config/solana/id.json") {
+  // Hosted deploys pass the keypair's JSON byte array as a secret instead of a file.
+  const inline = process.env.KEEPER_KEYPAIR_JSON;
+  if (inline) return Keypair.fromSecretKey(Uint8Array.from(JSON.parse(inline)));
   const p = path.replace(/^~/, homedir());
   return Keypair.fromSecretKey(Uint8Array.from(JSON.parse(readFileSync(p, "utf8"))));
 }

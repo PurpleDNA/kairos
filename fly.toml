@@ -1,0 +1,18 @@
+# Kairos keeper — a single always-on worker (no public ports).
+app = "kairos-keeper"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  COINGECKO_PLAN = "pro"
+  KEEPER_TICK_MS = "20000"
+
+[mounts]
+  source = "keeper_state"
+  destination = "/data"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
