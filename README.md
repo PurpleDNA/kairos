@@ -72,4 +72,4 @@ fly deploy           # uses Dockerfile + fly.toml; state lives on the keeper_sta
 
 Program ID (devnet): `mURmwMtHn1KnfzirXCpzBdvohY6wdD9Lk5jvx9ccNzT`
 
-Market data by [CoinGecko](https://www.coingecko.com/en/api).
+Data by [CoinGecko API](https://www.coingecko.com/en/api).

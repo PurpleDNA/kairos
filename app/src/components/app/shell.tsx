@@ -11,6 +11,7 @@ import { fmtUsd, shortAddr, txErrorMessage } from "@/lib/format";
 import { isStale } from "@/lib/use-markets";
 import { TxAbandoned, useTx } from "@/lib/tx";
 import { Ticker } from "@/components/ticker";
+import { CoinGeckoAttribution } from "@/components/coingecko-attribution";
 import { AppStateProvider, useApp } from "./app-state";
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -53,6 +54,7 @@ function AppShellInner({ children }: { children: ReactNode }) {
           </Suspense>
           <div className="mt-auto">
             <WalletPanel />
+            <CoinGeckoAttribution className="mt-3 px-1 text-[11px] text-mist/45" />
           </div>
         </aside>
 
@@ -71,6 +73,9 @@ function AppShellInner({ children }: { children: ReactNode }) {
             <Nav mobile />
           </Suspense>
           <main className="min-w-0 flex-1">{children}</main>
+          <footer className="border-t border-white/8 px-4 py-3 md:hidden">
+            <CoinGeckoAttribution className="text-[11px] text-mist/45" />
+          </footer>
         </div>
       </div>
       <Toasts />

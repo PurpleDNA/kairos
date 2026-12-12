@@ -2,6 +2,7 @@
 // Landing "departures board": one live cell per narrative, Kai at the end looking right.
 import Link from "next/link";
 import { Kai } from "@/components/kai";
+import { CoinGeckoAttribution } from "@/components/coingecko-attribution";
 import { Sparkline, downsample } from "@/components/sparkline";
 import { fmtIndex, fmtPct, signClass } from "@/lib/format";
 import { NARRATIVES } from "@/lib/narratives";
@@ -71,6 +72,7 @@ export function DeparturesBoard() {
         </div>
        </div>
       </div>
+      <CoinGeckoAttribution className="mt-3 text-right font-mono text-[11px] uppercase tracking-[0.14em] text-ink/50" />
     </div>
   );
 }

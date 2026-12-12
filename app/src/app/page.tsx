@@ -149,9 +149,9 @@ export default function Landing() {
             </div>
             <div className="flex flex-col gap-2 text-sm text-paper/55 md:items-end">
               <p>
-                Market data by{" "}
-                <a href="https://www.coingecko.com" target="_blank" rel="noreferrer" className="text-paper underline decoration-paper/25 underline-offset-4 hover:decoration-paper">
-                  CoinGecko
+                Data by{" "}
+                <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer" className="text-paper underline decoration-paper/25 underline-offset-4 hover:decoration-paper">
+                  CoinGecko API
                 </a>{" "}
                 · Devnet only. Test USDC has no value.
               </p>
