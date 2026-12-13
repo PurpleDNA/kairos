@@ -34,6 +34,14 @@ Each narrative page has a **Verify** panel. Your browser reads the market accoun
 - **Trade terminal** (`/app`): narratives grid, a detail view for each narrative with an index chart and basket breakdown, a trade ticket (long/short, size, leverage), and a positions table.
 - **Devnet faucet:** one click mints 10,000 test USDC so anyone can try it.
 
+## What's next
+
+**Launch any narrative.** Today only Kairos can list a market (`create_market` is admin-only). Next, anyone can:
+
+1. **Pick a category.** Any of CoinGecko's 600+ categories.
+2. **Preview and backtest.** See the basket the rules would build (members, weights, liquidity cuts), then replay the index over the past year from CoinGecko history.
+3. **List it.** Create the market permissionlessly, with risk settings (leverage, breakers, funding cap) derived from the backtest's volatility.
+
 ## Repo layout
 
 | Path | What |
