@@ -1,9 +1,10 @@
 // Kairos keeper: the oracle + liquidation bot.
-//   every TICK:  CoinGecko prices → push_prices for each market (index computed on-chain)
-//                scan positions → liquidate anything below maintenance margin
+//   every TICK:  CoinGecko prices → push_prices for each market (index computed on-chain),
+//                packed several markets per transaction to keep RPC usage low
+//   every LIQ_EVERY ticks: scan positions → liquidate anything below maintenance margin
 //   every REBALANCE_MS: rebuild each basket from CoinGecko → rebalance (chain-linked)
 //   pnpm keeper
-import { PublicKey } from "@solana/web3.js";
+import { PublicKey, Transaction, type TransactionInstruction } from "@solana/web3.js";
 import {
   makeProgram, poolPda, vaultPda, marketPda, userUsdc,
   nameBytes, priceBn, INDEX_SCALE, USDC_SCALE,
@@ -13,47 +14,72 @@ import { buildBasket } from "./index-builder.ts";
 import { NARRATIVES } from "./narratives.ts";
 import { loadBaskets, saveBasket } from "./baskets.ts";
 
-const TICK_MS = Number(process.env.KEEPER_TICK_MS ?? 20_000);
+const TICK_MS = Number(process.env.KEEPER_TICK_MS ?? 30_000);
+// Liquidation scan (a getProgramAccounts call) runs every Nth tick, not every tick.
+const LIQ_EVERY = Math.max(1, Number(process.env.KEEPER_LIQ_EVERY ?? 2));
+// push_prices instructions per transaction. ~4 ten-member pushes fit in the 1232-byte limit.
+const PUSH_BATCH = Math.max(1, Number(process.env.KEEPER_PUSH_BATCH ?? 4));
 const REBALANCE_MS = Number(process.env.KEEPER_REBALANCE_MS ?? 24 * 3600_000);
 
-const { program, keypair } = makeProgram();
+const { program, provider, keypair } = makeProgram();
 const me = keypair.publicKey;
 const log = (...a: unknown[]) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
-async function pushAll(): Promise<Record<string, number>> {
+type MarketMap = Map<string, any>;
+
+async function pushAll(): Promise<{ px: Record<string, number>; markets: MarketMap }> {
   const baskets = loadBaskets();
   const ids = [...new Set(Object.values(baskets).flatMap((b) => b.members.map((m) => m.id)))];
   if (ids.length === 0) throw new Error("no baskets — run `pnpm setup:markets` first");
   const px = await prices(ids);
 
-  // All markets in parallel: one market failing doesn't hold up the others.
   const live = NARRATIVES.filter((n) => baskets[n.slug]);
-  const results = await Promise.allSettled(
+  const ixs = await Promise.all(
     live.map((n) => {
       // Missing quote → fall back to the last known price for that member.
       const memberPrices = baskets[n.slug].members.map((m) => px[m.id] ?? m.price);
       return program.methods
         .pushPrices(memberPrices.map(priceBn))
         .accountsPartial({ keeper: me, pool: poolPda(), market: marketPda(n.slug) })
-        .rpc();
+        .instruction() as Promise<TransactionInstruction>;
     }),
   );
+
+  // Several markets per transaction. If a batch fails (e.g. one market trips its
+  // circuit breaker), retry its markets one by one so the others still update.
+  const errors = new Map<string, string>();
+  const send = (list: TransactionInstruction[]) => provider.sendAndConfirm(new Transaction().add(...list));
+  const batches: number[][] = [];
+  for (let i = 0; i < live.length; i += PUSH_BATCH) batches.push(live.slice(i, i + PUSH_BATCH).map((_, j) => i + j));
+  await Promise.all(
+    batches.map(async (idx) => {
+      try {
+        await send(idx.map((i) => ixs[i]));
+      } catch {
+        await Promise.all(
+          idx.map((i) => send([ixs[i]]).catch((e) => void errors.set(live[i].slug, errMsg(e)))),
+        );
+      }
+    }),
+  );
+
   const accs = await program.account.market.fetchMultiple(live.map((n) => marketPda(n.slug)));
+  const markets: MarketMap = new Map();
+  live.forEach((n, i) => accs[i] && markets.set(marketPda(n.slug).toBase58(), accs[i]));
   log(
     live
       .map((n, i) =>
-        results[i].status === "fulfilled"
-          ? `${n.slug} ${(Number(accs[i]?.indexPrice) / INDEX_SCALE).toFixed(2)}`
-          : `${n.slug} FAILED (${errMsg((results[i] as PromiseRejectedResult).reason)})`,
+        errors.has(n.slug)
+          ? `${n.slug} FAILED (${errors.get(n.slug)})`
+          : `${n.slug} ${(Number(accs[i]?.indexPrice) / INDEX_SCALE).toFixed(2)}`,
       )
       .join(" · "),
   );
-  return px;
+  return { px, markets };
 }
 
-async function liquidateAll() {
+async function liquidateAll(markets: MarketMap) {
   const positions: { publicKey: PublicKey; account: any }[] = await program.account.position.all();
-  const markets = new Map<string, any>();
   for (const { publicKey, account: p } of positions) {
     const key = p.market.toBase58();
     if (!markets.has(key)) markets.set(key, await program.account.market.fetch(p.market));
@@ -113,12 +139,12 @@ function errMsg(e: unknown): string {
   return any?.error?.errorMessage ?? any?.message ?? String(e);
 }
 
-log(`keeper ${me.toBase58()} — tick ${TICK_MS / 1000}s`);
-for (;;) {
+log(`keeper ${me.toBase58()} — tick ${TICK_MS / 1000}s, liquidation scan every ${LIQ_EVERY} ticks, ${PUSH_BATCH} pushes/tx`);
+for (let tick = 0; ; tick++) {
   const started = Date.now();
   try {
-    const px = await pushAll();
-    await liquidateAll();
+    const { px, markets } = await pushAll();
+    if (tick % LIQ_EVERY === 0) await liquidateAll(markets);
     await rebalanceDue(px);
   } catch (e) {
     log("tick error:", errMsg(e));

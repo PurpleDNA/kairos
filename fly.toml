@@ -7,7 +7,7 @@ primary_region = "iad"
 
 [env]
   COINGECKO_PLAN = "pro"
-  KEEPER_TICK_MS = "20000"
+  KEEPER_TICK_MS = "30000"
 
 [mounts]
   source = "keeper_state"
