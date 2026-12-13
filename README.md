@@ -35,6 +35,8 @@ The list is data-driven (`keeper/src/narratives.ts`), and the app adapts to howe
 - **Pulse table:** 24h/7d/30d change, **breadth** (how many members are up), the **driver** (the member that moved the index most), whether the move was broad or one coin, turnover and funding.
 - **Across all of CoinGecko:** the biggest movers among every narrative category, including ones Kairos doesn't list yet.
 
+**Alerts on Telegram:** [t.me/kairosdotbot](https://t.me/kairosdotbot). The keeper runs a bot that watches the same Radar data and posts when a narrative rotates to a new corner, moves ±5% in a day (±8% for long-tail markets, flagged when one coin did most of it), or its funding flips. It also posts liquidations, basket rebalances and a 09:00 UTC daily digest. DM the bot for `/radar`, `/top`, `/movers` or `/n <narrative>`. Rules are in `keeper/src/bot/alerts.ts`, each with a cooldown so the channel stays readable.
+
 ## Don't trust, verify
 
 Each narrative page has a **Verify** panel. Your browser reads the market account straight from Solana RPC and recomputes the index using the program's exact integer math, with no Kairos server in between. It also decodes the market's recent on-chain activity (price pushes, opens, closes, liquidations) from program events.

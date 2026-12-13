@@ -18,12 +18,22 @@ export function Radar() {
 
   return (
     <div className="page-enter mx-auto w-full max-w-6xl px-5 py-8 md:px-8">
-      <div className="mb-8">
-        <h1 className="font-display text-4xl md:text-5xl">Radar</h1>
-        <p className="mt-1 max-w-2xl text-sm text-mist/60">
-          Where the money is rotating. Every number is computed over each market&rsquo;s on-chain basket with the same
-          weights the index uses, from live CoinGecko data.
-        </p>
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="font-display text-4xl md:text-5xl">Radar</h1>
+          <p className="mt-1 max-w-2xl text-sm text-mist/60">
+            Where the money is rotating. Every number is computed over each market&rsquo;s on-chain basket with the same
+            weights the index uses, from live CoinGecko data.
+          </p>
+        </div>
+        <a
+          href="https://t.me/kairosdotbot"
+          target="_blank"
+          rel="noreferrer"
+          className="rounded-full border border-white/12 px-4 py-2 text-sm text-mist/80 transition-colors hover:border-pink/60 hover:text-mist"
+        >
+          Get alerts on Telegram ↗
+        </a>
       </div>
 
       {error && !data && (

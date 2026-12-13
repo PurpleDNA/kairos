@@ -13,6 +13,8 @@ import { categoryCoins, prices } from "./coingecko.ts";
 import { buildBasket } from "./index-builder.ts";
 import { NARRATIVES } from "./narratives.ts";
 import { loadBaskets, saveBasket } from "./baskets.ts";
+import { startBot, notifyLiquidation, notifyRebalance } from "./bot/index.ts";
+import { basketDiff } from "./bot/alerts.ts";
 
 const TICK_MS = Number(process.env.KEEPER_TICK_MS ?? 30_000);
 // Liquidation scan (a getProgramAccounts call) runs every Nth tick, not every tick.
@@ -95,6 +97,16 @@ async function liquidateAll(markets: MarketMap) {
         })
         .rpc();
       log(`LIQUIDATED ${p.owner.toBase58().slice(0, 6)}… equity $${(eq / USDC_SCALE).toFixed(2)}`, sig);
+      const n = NARRATIVES.find((x) => marketPda(x.slug).equals(p.market));
+      if (n) {
+        void notifyLiquidation({
+          slug: n.slug,
+          name: n.name,
+          isLong: p.isLong,
+          leverage: Number(p.size) / Math.max(1, Number(p.collateral)),
+          size: Number(p.size) / USDC_SCALE,
+        });
+      }
     } catch (e) {
       log("liquidation failed:", errMsg(e));
     }
@@ -128,6 +140,8 @@ async function rebalanceDue(px: Record<string, number>) {
         .rpc();
       saveBasket(n.slug, { members: members.map((m, i) => ({ ...m, price: mp[i] })), rebalancedAt: Date.now() });
       log(`rebalanced ${n.slug}: ${members.map((m) => m.symbol).join(" ")}`);
+      const after = members.map((m) => m.symbol);
+      void notifyRebalance({ slug: n.slug, name: n.name, members: after, ...basketDiff(b.members.map((m) => m.symbol), after) });
     } catch (e) {
       log(`rebalance failed for ${n.slug}:`, errMsg(e));
     }
@@ -139,6 +153,7 @@ function errMsg(e: unknown): string {
   return any?.error?.errorMessage ?? any?.message ?? String(e);
 }
 
+startBot();
 log(`keeper ${me.toBase58()} — tick ${TICK_MS / 1000}s, liquidation scan every ${LIQ_EVERY} ticks, ${PUSH_BATCH} pushes/tx`);
 for (let tick = 0; ; tick++) {
   const started = Date.now();
