@@ -3,6 +3,7 @@ import { Wordmark } from "@/components/kai";
 import { BeforeAfter } from "@/components/landing/before-after";
 import { DeparturesBoard } from "@/components/landing/departures-board";
 import { Faq } from "@/components/landing/faq";
+import { FuturePlans } from "@/components/landing/future-plans";
 import { HeroTicket } from "@/components/landing/hero-ticket";
 import { HowItWorks } from "@/components/landing/how-it-works";
 import { Myth } from "@/components/landing/myth";
@@ -123,6 +124,22 @@ export default function Landing() {
           </div>
           <div className="reveal">
             <Faq />
+          </div>
+        </div>
+      </section>
+
+      {/* ── What's next ── */}
+      <section id="next" className="scroll-mt-20 border-t border-ink/10 bg-paper">
+        <div className="mx-auto w-full max-w-7xl px-6 py-28">
+          <SectionHead n="05" label="What's next">
+            Today, we pick the narratives. <em className="text-ink/40">Next, you do.</em>
+          </SectionHead>
+          <p className="reveal mt-6 max-w-xl text-ink/60">
+            Right now only Kairos can list a market. The next step is permissionless listing: any CoinGecko category becomes a
+            tradable narrative, built by the same rules and priced by the same on-chain math.
+          </p>
+          <div className="reveal mt-12">
+            <FuturePlans />
           </div>
         </div>
       </section>
