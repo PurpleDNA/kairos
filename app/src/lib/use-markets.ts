@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { fetchJson, useKairos, usePoll } from "./hooks";
 import { decodeMarket, marketPda, MAX_PRICE_AGE_SECS, type MarketView } from "./kairos";
 import { NARRATIVES, type NarrativeDef } from "./narratives";
+import type { Horizon, RadarStats } from "./radar";
 
 // ── /api/narratives ──
 export type ApiMember = MarketView["members"][number] & {
@@ -81,4 +82,35 @@ export function useNowSecs(ms = 1_000) {
 export function isStale(m: Pick<MarketView, "lastUpdate"> | null | undefined, now: number | null) {
   if (!m || now == null) return false;
   return now - m.lastUpdate > MAX_PRICE_AGE_SECS;
+}
+
+// ── /api/radar ──
+export interface RadarRow extends RadarStats {
+  slug: string;
+  name: string;
+  category: string;
+  index: number;
+  fundingRateHourly: number;
+  oiLong: number;
+  oiShort: number;
+  members: { symbol: string; name: string; image: string | null; weight: number; change: Record<Horizon, number | null> }[];
+}
+
+export interface RadarCategory {
+  id: string;
+  name: string;
+  marketCap: number;
+  change24h: number;
+  volume24h: number | null;
+  slug: string | null;
+}
+
+export interface RadarResponse {
+  rows: RadarRow[];
+  categories: { total: number; considered: number; minCap: number; gainers: RadarCategory[]; losers: RadarCategory[] };
+  ts: number;
+}
+
+export function useRadar() {
+  return usePoll(() => fetchJson<RadarResponse>("/api/radar"), 60_000);
 }

@@ -26,17 +26,30 @@ export interface CgCoin {
   market_cap: number;
   total_volume: number;
   price_change_percentage_24h: number | null;
+  price_change_percentage_24h_in_currency?: number | null;
+  price_change_percentage_7d_in_currency?: number | null;
+  price_change_percentage_30d_in_currency?: number | null;
 }
 
 export const categoryCoins = (category: string) =>
   cg<CgCoin[]>("/coins/markets", {
     vs_currency: "usd", category, order: "market_cap_desc", per_page: 50, page: 1,
+    price_change_percentage: "24h,7d,30d",
   });
 
 export const marketChart = (id: string, days: number) =>
   cg<{ prices: [number, number][] }>(`/coins/${id}/market_chart`, { vs_currency: "usd", days }, 600);
 
+export interface CgCategory {
+  id: string;
+  name: string;
+  market_cap: number | null;
+  market_cap_change_24h: number | null;
+  volume_24h?: number | null;
+  top_3_coins?: string[];
+}
+
 export const categoriesList = () =>
-  cg<{ id: string; name: string; market_cap: number | null; market_cap_change_24h: number | null }[]>(
+  cg<CgCategory[]>(
     "/coins/categories", {}, 300,
   );

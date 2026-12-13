@@ -90,7 +90,7 @@ function ShellKai({ size }: { size: number }) {
   const slug = pathname.match(/^\/app\/([^/]+)$/)?.[1];
   let mood: KaiMood = "ahead";
   if (markets && now) {
-    if (slug && slug !== "positions") {
+    if (slug && slug !== "positions" && slug !== "radar") {
       if (isStale(markets[slug], now)) mood = "sleep";
     } else {
       const live = Object.values(markets).filter(Boolean);
@@ -105,7 +105,8 @@ function Nav({ mobile = false }: { mobile?: boolean }) {
   const { account } = useApp();
   const open = account?.positions.length ?? 0;
   const items = [
-    { href: "/app", label: "Narratives", active: pathname === "/app" || (pathname.startsWith("/app/") && !pathname.startsWith("/app/positions")) },
+    { href: "/app", label: "Narratives", active: pathname === "/app" || (pathname.startsWith("/app/") && !/^\/app\/(positions|radar)/.test(pathname)) },
+    { href: "/app/radar", label: "Radar", active: pathname.startsWith("/app/radar") },
     { href: "/app/positions", label: "Positions", active: pathname.startsWith("/app/positions"), badge: open || null },
   ];
   if (mobile) {
