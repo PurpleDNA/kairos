@@ -6,7 +6,7 @@ export interface NarrativeDef {
   slug: string; // on-chain market seed (≤ 32 bytes)
   name: string;
   tagline: string;
-  category: string;
+  category: string; // CoinGecko category id, or onchain:<network>:<cat>[+<cat>…] for DEX-priced long-tail baskets
   params: {
     maxLeverage: number;
     maintenanceBps: number;
@@ -123,4 +123,22 @@ export const NARRATIVES: NarrativeDef[] = [
     category: "cat-themed-coins",
     params: { maxLeverage: 5, maintenanceBps: 500, feeBps: 15, maxMoveBps: 2500, fundingBpsPerHour: 15, maxOiPerSideUsdc: 150_000 },
   },
+  // ── Long tail: CoinGecko onchain (DEX) categories, priced and weighted by Solana pools ──
+  {
+    slug: "sol-ai-agents",
+    name: "Solana AI Agents",
+    tagline: "The long tail of onchain agents, priced on DEXs",
+    category: "onchain:solana:ai-agents",
+    params: { maxLeverage: 3, maintenanceBps: 800, feeBps: 20, maxMoveBps: 3000, fundingBpsPerHour: 20, maxOiPerSideUsdc: 75_000 },
+  },
+  {
+    slug: "sol-animals",
+    name: "Solana Animals",
+    tagline: "Cats, dogs and a squirrel, straight from the pools",
+    category: "onchain:solana:animal+cat+dog",
+    params: { maxLeverage: 3, maintenanceBps: 800, feeBps: 20, maxMoveBps: 3000, fundingBpsPerHour: 20, maxOiPerSideUsdc: 75_000 },
+  },
 ];
+
+/** Long-tail markets read CoinGecko's onchain (DEX) categories: `onchain:<network>:<cat>[+<cat>…]`. */
+export const isLongTail = (n: Pick<NarrativeDef, "category">) => n.category.startsWith("onchain:");

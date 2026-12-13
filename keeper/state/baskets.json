@@ -949,5 +949,123 @@
       }
     ],
     "rebalancedAt": 1796689686554
+  },
+  "sol-ai-agents": {
+    "members": [
+      {
+        "id": "solana:9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+        "symbol": "FARTCOIN",
+        "weightBps": 2150,
+        "price": 0.058507605587181113
+      },
+      {
+        "id": "solana:61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump",
+        "symbol": "ARC",
+        "weightBps": 1336,
+        "price": 0.027150876145464947
+      },
+      {
+        "id": "solana:Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump",
+        "symbol": "PIPPIN",
+        "weightBps": 1321,
+        "price": 0.009517717408764496
+      },
+      {
+        "id": "solana:8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
+        "symbol": "ZEREBRO",
+        "weightBps": 1227,
+        "price": 0.02377429407825335
+      },
+      {
+        "id": "solana:HNg5PYJmtqcmzXrv6S9zP1CDKk5BgDuyFBxbvNApump",
+        "symbol": "ALCH",
+        "weightBps": 967,
+        "price": 0.02114657783406265
+      },
+      {
+        "id": "solana:KENJSUYLASHUMfHyy5o4Hp2FdNqZg1AsUPhfH2kYvEP",
+        "symbol": "GRIFFAIN",
+        "weightBps": 662,
+        "price": 0.008521323485756684
+      },
+      {
+        "id": "solana:GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+        "symbol": "ACT",
+        "weightBps": 626,
+        "price": 0.008984567665280743
+      },
+      {
+        "id": "solana:74SBV4zDXxTRgv1pEMoECskKBkZHc2yGPnc7GYVepump",
+        "symbol": "SWARMS",
+        "weightBps": 616,
+        "price": 0.0065348533874054
+      },
+      {
+        "id": "solana:CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+        "symbol": "GOAT",
+        "weightBps": 559,
+        "price": 0.010402715909732152
+      },
+      {
+        "id": "solana:DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump",
+        "symbol": "AVA",
+        "weightBps": 536,
+        "price": 0.007155760799694942
+      }
+    ],
+    "rebalancedAt": 1797153976968
+  },
+  "sol-animals": {
+    "members": [
+      {
+        "id": "solana:MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
+        "symbol": "MEW",
+        "weightBps": 3288,
+        "price": 0.0002564982639243388
+      },
+      {
+        "id": "solana:EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+        "symbol": "WIF",
+        "weightBps": 2055,
+        "price": 0.1138871510123044
+      },
+      {
+        "id": "solana:7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+        "symbol": "POPCAT",
+        "weightBps": 1237,
+        "price": 0.02451660231940284
+      },
+      {
+        "id": "solana:2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+        "symbol": "PNUT",
+        "weightBps": 1070,
+        "price": 0.022788250568492978
+      },
+      {
+        "id": "solana:G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG",
+        "symbol": "BIRB",
+        "weightBps": 963,
+        "price": 0.061274907352234904
+      },
+      {
+        "id": "solana:Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
+        "symbol": "NEET",
+        "weightBps": 673,
+        "price": 0.01844728564161484
+      },
+      {
+        "id": "solana:5z3EqYQo9HiCEs3R84RCDMu2n7anpDMxRhdK8PSWmrRC",
+        "symbol": "PONKE",
+        "weightBps": 533,
+        "price": 0.012833829104727693
+      },
+      {
+        "id": "solana:NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+        "symbol": "PUNCH",
+        "weightBps": 181,
+        "price": 0.001713227888354634
+      }
+    ],
+    "rebalancedAt": 1797153990079
   }
 }

@@ -14,6 +14,17 @@ if (FILE !== BUNDLED && !existsSync(FILE) && existsSync(BUNDLED)) {
   mkdirSync(dirname(FILE), { recursive: true });
   copyFileSync(BUNDLED, FILE);
 }
+// Markets created after first boot: adopt their bundled basket, never touch existing ones.
+if (FILE !== BUNDLED && existsSync(FILE) && existsSync(BUNDLED)) {
+  const live = JSON.parse(readFileSync(FILE, "utf8"));
+  const bundled = JSON.parse(readFileSync(BUNDLED, "utf8"));
+  const added = Object.keys(bundled).filter((slug) => !(slug in live));
+  if (added.length) {
+    for (const slug of added) live[slug] = bundled[slug];
+    writeFileSync(FILE, JSON.stringify(live, null, 2));
+    console.log(`adopted bundled baskets: ${added.join(", ")}`);
+  }
+}
 
 export interface BasketRecord {
   members: Constituent[];

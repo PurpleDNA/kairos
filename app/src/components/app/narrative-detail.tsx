@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { fmtAge, fmtCompactUsd, fmtIndex, fmtPct, signClass } from "@/lib/format";
-import { NARRATIVES, type NarrativeDef } from "@/lib/narratives";
+import { isLongTail, NARRATIVES, type NarrativeDef } from "@/lib/narratives";
 import { isStale } from "@/lib/use-markets";
 import { useApp } from "./app-state";
 import { BasketStrip } from "./basket-strip";
@@ -72,6 +72,14 @@ export function NarrativeDetail({ slug }: { slug: string }) {
           <div className="border-b border-white/8 px-4 py-3">
             <p className="text-sm font-semibold">Trade {def.name}</p>
             <p className="text-xs text-mist/45">{def.tagline}</p>
+            {isLongTail(def) && (
+              <p className="mt-2.5 rounded-lg border border-white/8 bg-white/[0.03] px-3 py-2 text-xs leading-relaxed text-mist/60">
+                <span className="mr-1.5 rounded bg-pink px-1 py-px text-[10px] font-semibold uppercase tracking-[0.1em] text-ink">Long tail</span>
+                Built from CoinGecko&rsquo;s onchain categories and priced from Solana DEX pools. Members need $250k of pool
+                liquidity, a pool at least 30 days old and real trading against it, and are weighted by liquidity, so
+                a token that is cheap to push around gets little say. Wilder basket, lower leverage.
+              </p>
+            )}
           </div>
           <TradeTicket def={def} market={market} stale={stale} />
         </aside>
@@ -106,6 +114,7 @@ function Selector({ current }: { current: NarrativeDef }) {
           >
             {n.name}
             <span className="num ml-2 text-[11px] text-mist/40">≤{n.params.maxLeverage}×</span>
+            {isLongTail(n) && <span className="ml-1.5 text-[10px] uppercase tracking-[0.1em] text-pink">Long tail</span>}
           </Link>
         ))}
       </div>

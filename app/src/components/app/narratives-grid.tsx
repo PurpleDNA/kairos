@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { Sparkline, downsample } from "@/components/sparkline";
 import { fmtIndex, fmtPct, signClass } from "@/lib/format";
-import { NARRATIVES, type NarrativeDef } from "@/lib/narratives";
+import { isLongTail, NARRATIVES, type NarrativeDef } from "@/lib/narratives";
 import { isStale, useHistory } from "@/lib/use-markets";
 import { useApp } from "./app-state";
 import { ConnectButton, FaucetButton, MIN_SOL, SolFaucet } from "./shell";
@@ -84,8 +84,14 @@ function NarrativeCard({ def }: { def: NarrativeDef }) {
           </h2>
           <p className="truncate text-xs text-mist/50">{def.tagline}</p>
         </div>
-        <span className="num shrink-0 rounded-md bg-white/6 px-1.5 py-0.5 text-[11px] text-mist/70">
-          ≤{def.params.maxLeverage}×
+        <span className="flex shrink-0 items-center gap-1.5">
+          {isLongTail(def) && (
+            <span title="Priced from Solana DEX pools via CoinGecko onchain data"
+              className="rounded-md bg-pink px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-ink">
+              Long tail
+            </span>
+          )}
+          <span className="num rounded-md bg-white/6 px-1.5 py-0.5 text-[11px] text-mist/70">≤{def.params.maxLeverage}×</span>
         </span>
       </div>
 

@@ -15,6 +15,10 @@ const QA: { q: string; a: React.ReactNode }[] = [
     a: "Rules, not people. Each market maps to a CoinGecko category. The keeper takes its ten largest tokens by market cap, drops anything trading under $1M a day, removes stablecoins and wrapped majors, and caps any single token at 35% of the basket.",
   },
   {
+    q: "What are the long-tail markets?",
+    a: "Baskets of small Solana tokens that most venues won't touch, like Solana AI Agents and Solana Animals. They come from CoinGecko's onchain (DEX) categories and are priced straight from Solana pools. Because pool depth matters more than market cap out here, members need $250k of liquidity, a pool at least 30 days old and real trading against it, and are weighted by liquidity, so a token that is cheap to push around gets little say. They carry lower leverage (3×) and wider circuit breakers.",
+  },
+  {
     q: "Who opens new markets?",
     a: "Kairos does, and only Kairos. Creating a market is an admin-only instruction in the program, so nobody else can list a narrative. Each listing gets its own risk settings — wilder baskets like memecoins get lower max leverage and wider circuit breakers than calmer ones like real-world assets.",
   },
