@@ -106,8 +106,8 @@ function Nav({ mobile = false }: { mobile?: boolean }) {
   const open = account?.positions.length ?? 0;
   const items = [
     { href: "/app", label: "Narratives", active: pathname === "/app" || (pathname.startsWith("/app/") && !/^\/app\/(positions|radar)/.test(pathname)) },
-    { href: "/app/radar", label: "Radar", active: pathname.startsWith("/app/radar") },
     { href: "/app/positions", label: "Positions", active: pathname.startsWith("/app/positions"), badge: open || null },
+    { href: "/app/radar", label: "Radar", active: pathname.startsWith("/app/radar") },
   ];
   if (mobile) {
     return (
